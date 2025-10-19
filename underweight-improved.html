@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Underweight: Informasi Lengkap</title>
+    <style>
+        /* 🌿 Gaya Umum */
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f6f9fc, #eef3f9);
+            color: #2c3e50;
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            scroll-behavior: smooth;
+        }
+        
+        /* 🌈 Header Modern */
+        header {
+            background: rgba(0, 123, 255, 0.9);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            margin: 0;
+            font-size: 2.4em;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* 🔹 Navigasi */
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 12px;
+        }
+        
+        nav a {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.15);
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            background: white;
+            color: #007bff;
+            transform: translateY(-3px);
+        }
+        
+        /* 🍔 Hamburger */
+        .hamburger {
+            display: none;
+            font-size: 1.8em;
+            cursor: pointer;
+            position: absolute;
+            right: 20px;
+            top: 25px;
+        }
+        
+        /* 🧩 Layout Grid yang Diperbaiki */
+        main {
+            max-width: 1400px;
+            margin: 50px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+            grid-auto-rows: min-content;
+        }
+        
+        /* 🧊 Card Section */
+        section {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            height: fit-content;
+        }
+        
+        section:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        /* 🧭 Layout Grid Responsif - Desktop Large (1200px+) */
+        @media (min-width: 1200px) {
+            #pengertian { 
+                grid-column: span 8; 
+            }
+            #penyebab { 
+                grid-column: span 4; 
+            }
+            #dampak { 
+                grid-column: span 6; 
+            }
+            #penilaian { 
+                grid-column: span 6; 
+            }
+            #strategi { 
+                grid-column: span 12; 
+            }
+            #pencegahan { 
+                grid-column: span 6; 
+            }
+            #kesehatan-mental { 
+                grid-column: span 6; 
+            }
+            #konsultasi { 
+                grid-column: span 5; 
+            }
+            #kesimpulan { 
+                grid-column: span 7; 
+            }
+        }
+        
+        /* 🧭 Layout Grid - Desktop Medium (992px - 1199px) */
+        @media (min-width: 992px) and (max-width: 1199px) {
+            main {
+                grid-template-columns: repeat(8, 1fr);
+            }
+            #pengertian { 
+                grid-column: span 5; 
+            }
+            #penyebab { 
+                grid-column: span 3; 
+            }
+            #dampak { 
+                grid-column: span 4; 
+            }
+            #penilaian { 
+                grid-column: span 4; 
+            }
+            #strategi { 
+                grid-column: span 8; 
+            }
+            #pencegahan { 
+                grid-column: span 4; 
+            }
+            #kesehatan-mental { 
+                grid-column: span 4; 
+            }
+            #konsultasi { 
+                grid-column: span 4; 
+            }
+            #kesimpulan { 
+                grid-column: span 4; 
+            }
+        }
+        
+        /* 🧭 Layout Grid - Tablet (768px - 991px) */
+        @media (min-width: 768px) and (max-width: 991px) {
+            main {
+                grid-template-columns: repeat(6, 1fr);
+                gap: 18px;
+            }
+            #pengertian { 
+                grid-column: span 4; 
+            }
+            #penyebab { 
+                grid-column: span 2; 
+            }
+            #dampak { 
+                grid-column: span 3; 
+            }
+            #penilaian { 
+                grid-column: span 3; 
+            }
+            #strategi { 
+                grid-column: span 6; 
+            }
+            #pencegahan { 
+                grid-column: span 3; 
+            }
+            #kesehatan-mental { 
+                grid-column: span 3; 
+            }
+            #konsultasi { 
+                grid-column: span 3; 
+            }
+            #kesimpulan { 
+                grid-column: span 3; 
+            }
+        }
+        
+        /* 🩵 Judul Section */
+        h2 {
+            color: #007bff;
+            font-size: 1.6em;
+            border-left: 5px solid #007bff;
+            padding-left: 12px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        /* 🧷 List */
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        ul li {
+            padding-left: 22px;
+            margin-bottom: 8px;
+            position: relative;
+        }
+        
+        ul li::before {
+            content: "›";
+            position: absolute;
+            left: 0;
+            color: #007bff;
+            font-weight: bold;
+        }
+        
+        /* 🎛️ Accordion */
+        .accordion {
+            cursor: pointer;
+            background: linear-gradient(135deg, #e9f2ff, #f4f7ff);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #004c9e;
+            border: 1px solid #dce9ff;
+            transition: all 0.3s ease;
+        }
+        
+        .accordion:hover {
+            background: linear-gradient(135deg, #dce9ff, #eef5ff);
+            transform: translateY(-2px);
+        }
+        
+        .panel {
+            display: none;
+            padding: 15px 18px;
+            background: white;
+            border-left: 4px solid #007bff;
+            border-radius: 0 0 12px 12px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* 🩶 Footer */
+        footer {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            text-align: center;
+            padding: 18px;
+            font-size: 0.95em;
+            letter-spacing: 0.3px;
+            margin-top: 50px;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 📱 Mobile Responsif (767px ke bawah) */
+        @media (max-width: 767px) {
+            header h1 {
+                font-size: 1.9em;
+            }
+        
+            .hamburger {
+                display: block;
+            }
+        
+            nav {
+                display: none;
+                flex-direction: column;
+                background: rgba(0, 123, 255, 0.95);
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                padding: 15px 0;
+                z-index: 10;
+            }
+        
+            nav.active {
+                display: flex;
+            }
+        
+            nav a {
+                margin: 5px 0;
+                text-align: center;
+                font-size: 1em;
+            }
+        
+            main {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                margin: 30px auto;
+                padding: 0 15px;
+            }
+        
+            section {
+                grid-column: span 1 !important;
+                padding: 20px;
+            }
+            
+            h2 {
+                font-size: 1.4em;
+            }
+        }
+        
+        /* 📱 Mobile Small (480px ke bawah) */
+        @media (max-width: 480px) {
+            header {
+                padding: 20px 15px;
+            }
+            
+            header h1 {
+                font-size: 1.6em;
+            }
+            
+            main {
+                margin: 20px auto;
+                padding: 0 10px;
+            }
+            
+            section {
+                padding: 15px;
+                border-radius: 12px;
+            }
+            
+            h2 {
+                font-size: 1.3em;
+            }
+            
+            .accordion {
+                padding: 12px;
+                font-size: 0.9em;
+            }
+            
+            .panel {
+                padding: 12px 15px;
+            }
+        }
+        
+        /* ✨ Animasi Halus Saat Scroll */
+        section {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.8s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 🔧 Utility Classes untuk Grid yang Lebih Fleksibel */
+        .grid-full { grid-column: 1 / -1; }
+        .grid-half { grid-column: span 6; }
+        .grid-third { grid-column: span 4; }
+        .grid-quarter { grid-column: span 3; }
+        
+        /* 📐 Memastikan tidak ada overflow horizontal */
+        * {
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            overflow-x: hidden;
+        }
+        </style>
+        
+</head>
+<body>
+
+    <header>
+        <div class="hamburger" onclick="toggleMenu()">☰</div> <!-- Hamburger icon -->
+        <h1>🩺 Underweight</h1>
+        <nav id="nav-menu">
+            <a href="#pengertian">1. Pengertian</a>
+            <a href="#penyebab">2. Faktor Penyebab</a>
+            <a href="#dampak">3. Dampak</a>
+            <a href="#penilaian">4. Cara Menilai</a>
+            <a href="#strategi">5. Strategi Mengatasi</a>
+            <a href="#pencegahan">7. Pencegahan</a>
+            <a href="#kesehatan-mental">8. Underweight dan Kesehatan Mental</a>
+            <a href="#konsultasi">9. Konsultasi</a>
+            <a href="#kesimpulan">10. Kesimpulan</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="pengertian">
+            <h2>1. Pengertian Underweight</h2>
+            <p>Underweight atau <em>berat badan kurang</em> adalah kondisi ketika berat badan seseorang berada di bawah rentang normal berdasarkan tinggi badan dan usia. Penilaian ini biasanya menggunakan <em>Body Mass Index (BMI)</em> untuk orang dewasa, dan <em>Z-score BB/U</em> (berat badan menurut umur) untuk anak-anak dan balita.</p>
+            <ul>
+                <li><em>Dewasa:</em> BMI &lt; 18,5 dikategorikan underweight.</li>
+                <li><em>Balita:</em> Z-score BB/U &lt; -2 SD dari standar WHO.</li>
+            </ul>
+            <p>Kondisi underweight menunjukkan bahwa <em>tubuh kekurangan energi dan zat gizi</em> yang dibutuhkan untuk pertumbuhan, fungsi organ, dan imunitas.</p>
+        </section>
+
+        <section id="penyebab">
+            <h2>2. Faktor Penyebab Underweight</h2>
+            <p>Underweight bisa disebabkan oleh satu atau kombinasi dari faktor berikut:</p>
+            <div class="accordion" onclick="togglePanel(this)">🥗 A. Asupan makanan tidak adekuat</div>
+            <div class="panel">
+                <ul>
+                    <li>Pola makan tidak seimbang atau terlalu sedikit.</li>
+                    <li>Diet ketat tanpa pengawasan gizi.</li>
+                    <li>Picky eater (pemilih makanan) terutama pada anak-anak.</li>
+                    <li>Keterbatasan akses terhadap makanan bergizi.</li>
+                </ul>
+            </div>
+
+            <div class="accordion" onclick="togglePanel(this)">⚕ B. Kondisi medis</div>
+            <div class="panel">
+                <ul>
+                    <li>Gangguan penyerapan nutrisi (malabsorpsi) seperti celiac disease, penyakit radang usus, atau intoleransi laktosa.</li>
+                    <li>Gangguan hormonal seperti hipertiroidisme.</li>
+                    <li>Penyakit kronis (kanker, TB, HIV/AIDS).</li>
+                    <li>Infeksi berulang yang meningkatkan kebutuhan energi.</li>
+                </ul>
+            </div>
+
+            <div class="accordion" onclick="togglePanel(this)">🧠 C. Faktor psikologis</div>
+            <div class="panel">
+                <ul>
+                    <li>Stres berat, kecemasan, atau depresi.</li>
+                    <li>Gangguan makan seperti anoreksia nervosa atau bulimia nervosa.</li>
+                </ul>
+            </div>
+
+            <div class="accordion" onclick="togglePanel(this)">👨‍👩‍👧 D. Faktor sosial-ekonomi</div>
+            <div class="panel">
+                <ul>
+                    <li>Kemiskinan dan keterbatasan bahan pangan bergizi.</li>
+                    <li>Kurangnya edukasi tentang gizi seimbang.</li>
+                    <li>Lingkungan yang tidak mendukung gaya hidup sehat.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="dampak">
+            <h2>3. Dampak Underweight Terhadap Kesehatan</h2>
+            <p>Berat badan kurang dapat menimbulkan berbagai risiko, tergantung usia dan tingkat kekurangan gizi.</p>
+            <div class="accordion" onclick="togglePanel(this)">👶 Pada Anak dan Balita</div>
+            <div class="panel">
+                <ul>
+                    <li>Gangguan pertumbuhan (stunting dan wasting).</li>
+                    <li>Penurunan kecerdasan dan konsentrasi.</li>
+                    <li>Sistem imun lemah, mudah terserang infeksi.</li>
+                    <li>Perkembangan motorik dan kognitif terhambat.</li>
+                </ul>
+            </div>
+
+            <div class="accordion" onclick="togglePanel(this)">🧍‍♀ Pada Remaja dan Dewasa</div>
+            <div class="panel">
+                <ul>
+                    <li>Kelelahan kronis dan daya tahan tubuh menurun.</li>
+                    <li>Gangguan menstruasi pada wanita (amenore).</li>
+                    <li>Penurunan massa otot dan kekuatan fisik.</li>
+                    <li>Risiko osteoporosis dan anemia meningkat.</li>
+                    <li>Luka sulit sembuh karena rendahnya cadangan protein dan energi.</li>
+                </ul>
+            </div>
+
+            <div class="accordion" onclick="togglePanel(this)">👵 Pada Lansia</div>
+            <div class="panel">
+                <ul>
+                    <li>Risiko jatuh dan patah tulang meningkat.</li>
+                    <li>Penurunan fungsi organ.</li>
+                    <li>Proses penyembuhan penyakit melambat.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="penilaian">
+            <h2>4. Cara Menilai Underweight</h2>
+            <div class="accordion" onclick="togglePanel(this)">📏 A. Untuk Dewasa (BMI)</div>
+            <div class="panel">
+                <p>BMI = Berat (kg) / (Tinggi (m))²</p>
+                <ul>
+                    <li>&lt; 18.5 → <em>Underweight</em></li>
+                    <li>18.5–24.9 → Normal</li>
+                    <li>25–29.9 → Overweight</li>
+                    <li>≥30 → Obesitas</li>
+                </ul>
+            </div>
+
+            <div class="accordion" onclick="togglePanel(this)">👶 B. Untuk Anak / Balita (Z-score)</div>
+            <div class="panel">
+                <p>Gunakan grafik pertumbuhan WHO: Z = (BB_anak - BB_median) / (BB_+1SD - BB_median)</p>
+                <ul>
+                    <li>Z &lt; -3 SD = Gizi buruk</li>
+                    <li>-3 ≤ Z &lt; -2 = Gizi kurang</li>
+                    <li>-2 ≤ Z ≤ +1 = Gizi baik</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="strategi">
+            <h2>5. Strategi Mengatasi Underweight Secara Sehat</h2>
+            <div class="accordion" onclick="togglePanel(this)">🍚 A. Tingkatkan asupan energi secara bertahap</div>
+            <div class="panel">
+                <p>Tambahkan 300–500 kkal di atas kebutuhan harian. Fokus pada makanan padat kalori yang tetap bergizi:</p>
+                <ul>
+                    <li>Nasi, kentang, roti gandum, oatmeal.</li>
+                    <li>Daging ayam, ikan, telur, tahu, tempe.</li>
+                    <li>Alpukat, kacang-kacangan, biji-bijian, minyak sehat.</li>
+                </ul>
+            </div>
+
+            <div class="accordion" onclick="togglePanel(this)">🥩 B. Cukupi protein</div>
+            <div class="panel">
+                <p>Protein berperan penting dalam membangun otot dan memperbaiki jaringan tubuh. Rekomendasi: 1,2–1,8 g protein/kg berat badan/hari.</p>
+                <p>Contoh sumber protein: ikan, telur, susu, tempe, tahu, daging tanpa lemak.</p>
+            </div>
+
+            <div class="accordion" onclick="togglePanel(this)">🧈 C. Tambahkan lemak sehat</div>
+            <div class="panel">
+                <p>Gunakan minyak zaitun, santan, margarin, atau keju untuk meningkatkan kalori tanpa memperbesar porsi berlebihan.</p>
+            </div>
+
+            <div class="accordion" onclick="togglePanel(this)">🥦 D. Cukupi mikronutrien</div>
+            <div class="panel">
+                <p>Zat besi, zinc, vitamin A, C, dan D penting untuk metabolisme, imunitas, dan pertumbuhan.</p>
+            </div>
+
+            <div class="accordion" onclick="togglePanel(this)">🏋 E. Aktivitas fisik teratur</div>
+            <div class="panel">
+                <p>Latihan kekuatan (strength training) merangsang peningkatan massa otot dan nafsu makan.</p>
+            </div>
+
+            <div class="accordion" onclick="togglePanel(this)">🩺 F. Evaluasi kondisi medis</div>
+            <div class="panel">
+                <p>Jika sulit menambah berat badan meski asupan cukup, konsultasikan ke dokter untuk memeriksa gangguan pencernaan, tiroid, atau masalah psikologis.</p>
+            </div>
+        </section>
+
+        <section id="pencegahan">
+            <h2>7. Pencegahan Underweight</h2>
+            <ul>
+                <li>Edukasi gizi sejak dini.</li>
+                <li>Pemantauan berat dan tinggi badan secara berkala.</li>
+                <li>Konsumsi makanan beragam dan bergizi seimbang.</li>
+                <li>Penanganan penyakit penyerta (cacingan, infeksi, dll).</li>
+                <li>Lingkungan keluarga yang mendukung kebiasaan makan sehat.</li>
+            </ul>
+        </section>
+
+        <section id="kesehatan-mental">
+            <h2>8. Underweight dan Kesehatan Mental</h2>
+            <p>Banyak orang dengan underweight mengalami <em>citra tubuh negatif (body image issues)</em>, terutama remaja. Pendekatan harus menyeluruh — tidak hanya menambah berat badan, tapi juga:</p>
+            <ul>
+                <li>Menguatkan kepercayaan diri,</li>
+                <li>Menghilangkan rasa takut terhadap makanan,</li>
+                <li>Membangun hubungan positif dengan tubuh sendiri.</li>
+            </ul>
+            <p>Dukungan psikolog dan keluarga sangat membantu dalam proses pemulihan.</p>
+        </section>
+
+        <section id="konsultasi">
+            <h2>9. Konsultasi dengan Tenaga Kesehatan</h2>
+            <p>Jika berat badan tidak naik setelah intervensi gizi, segera konsultasikan dengan:</p>
+            <ul>
+                <li><em>Ahli gizi klinik</em> → untuk perencanaan diet pribadi.</li>
+                <li><em>Dokter umum atau spesialis gizi klinik</em> → bila dicurigai gangguan medis.</li>
+                <li><em>Psikolog klinis</em> → jika ada gangguan makan atau stres berat.</li>
+            </ul>
+        </section>
+
+        <section id="kesimpulan">
+            <h2>10. Kesimpulan</h2>
+            <p>Underweight bukan sekadar masalah estetika, tetapi juga kesehatan. Dengan pola makan bergizi, aktivitas fisik teratur, serta dukungan psikologis dan medis, berat badan dapat kembali ke kisaran ideal dengan cara <em>sehat, aman, dan berkelanjutan.</em></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Informasi Underweight. Semua hak cipta dilindungi.</p>
+    </footer>
+
+    <script>
+        // JavaScript untuk interaktivitas accordion
+        function togglePanel(element) {
+            const panel = element.nextElementSibling;
+            if (panel.style.display === "block") {
+                panel.style.display = "none";
+            } else {
+                panel.style.display = "block";
+            }
+        }
+
+        // Smooth scrolling untuk navigasi
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Toggle menu untuk hamburger di mobile
+        function toggleMenu() {
+            const nav = document.getElementById('nav-menu');
+            nav.classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>
