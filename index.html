@@ -1,104 +1,495 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AYOMASAK! - Temukan Resep Favoritmu</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="/static/css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <title>🩺 Underweight - Panduan Lengkap</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
-    <header class="header">
-        <div class="logo-container">
-            <div class="logo">
-                <svg width="50" height="50" viewBox="0 0 50 50">
-                    <defs>
-                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" style="stop-color:#FF6B6B"/>
-                            <stop offset="100%" style="stop-color:#FF4B2B"/>
-                        </linearGradient>
-                    </defs>
-                    <circle cx="25" cy="25" r="23" fill="url(#logoGradient)" stroke="#fff" stroke-width="2"/>
-                    <path d="M15 20c0-5.5 4.5-10 10-10s10 4.5 10 10c0 3.5-2 6.5-5 8l-1 12H21l-1-12c-3-1.5-5-4.5-5-8z" 
-                          fill="#fff"/>
-                    <circle cx="25" cy="18" r="3" fill="#FF4B2B"/>
-                    <path d="M20 32h10M20 35h10M20 38h10" stroke="#FF4B2B" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-                <span class="logo-text">AYOMASAK!</span>
-            </div>
-        </div>
-        <div class="header-content">
-            <h1>Jelajahi Cita Rasa Nusantara</h1>
-            <p>Temukan ribuan resep masakan Indonesia yang lezat dan mudah dibuat. Dari masakan tradisional hingga modern, semua ada di AYOMASAK!</p>
-            
-            <div class="stats-container">
-                <div class="stat-item">
-                    <div class="stat-number">1000+</div>
-                    <div class="stat-label">Resep</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">100+</div>
-                    <div class="stat-label">Kategori</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">10K+</div>
-                    <div class="stat-label">Pengguna</div>
-                </div>
-            </div>
-        </div>
-        <div class="wave"></div>
-    </header>
-
-    <nav class="nav">
+    <!-- Navigation -->
+    <nav class="navbar">
         <div class="nav-container">
-            <div class="search-filter-container">
-                <div class="search-input-wrapper">
-                    <i class="fas fa-search"></i>
-                    <input type="text" id="searchInput" placeholder="Cari resep...">
+            <div class="nav-logo">
+                <span class="logo-icon">🩺</span>
+                <span class="logo-text">Underweight Guide</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link">Beranda</a>
+                <a href="#pengertian" class="nav-link">Pengertian</a>
+                <a href="#penyebab" class="nav-link">Penyebab</a>
+                <a href="#dampak" class="nav-link">Dampak</a>
+                <a href="#penilaian" class="nav-link">Penilaian</a>
+                <a href="#strategi" class="nav-link">Strategi</a>
+                <a href="#pencegahan" class="nav-link">Pencegahan</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="hero-emoji">🩺</span>
+                    <span class="hero-text">UNDERWEIGHT</span>
+                </h1>
+                <p class="hero-subtitle">Panduan Lengkap Mengatasi Berat Badan Kurang</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">10</span>
+                        <span class="stat-label">Topik Utama</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">BMI</span>
+                        <span class="stat-label">< 18.5</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Berbasis Medis</span>
+                    </div>
                 </div>
-                <div class="filter-container">
-                    <button class="filter-toggle">
-                        <span>Filter</span>
-                        <i class="fas fa-filter"></i>
-                    </button>
-                    <div class="filters">
-                        <button class="filter-btn" data-filter="quick">
-                            <i class="fas fa-clock"></i>
-                            <span>Express</span>
-                        </button>
-                        <button class="filter-btn" data-filter="easy">
-                            <i class="fas fa-star"></i>
-                            <span>Pemula</span>
-                        </button>
-                        <button class="filter-btn" data-filter="favorite">
-                            <i class="fas fa-heart"></i>
-                            <span>Favorit</span>
+                <button class="cta-button" onclick="scrollToSection('pengertian')">
+                    Mulai Belajar
+                    <span class="cta-arrow">→</span>
+                </button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-dot"></div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Pengertian Section -->
+        <section id="pengertian" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">01</span>
+                    <h2 class="section-title">Pengertian Underweight</h2>
+                </div>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <div class="card-icon">📊</div>
+                        <h3>Definisi</h3>
+                        <p>Underweight atau <em>berat badan kurang</em> adalah kondisi ketika berat badan seseorang berada di bawah rentang normal berdasarkan tinggi badan dan usia.</p>
+                    </div>
+                    <div class="content-card">
+                        <div class="card-icon">🔢</div>
+                        <h3>Penilaian BMI</h3>
+                        <p><strong>Dewasa:</strong> BMI < 18,5 dikategorikan underweight.<br>
+                        <strong>Balita:</strong> Z-score BB/U < -2 SD dari standar WHO.</p>
+                    </div>
+                    <div class="content-card">
+                        <div class="card-icon">⚠️</div>
+                        <h3>Dampak</h3>
+                        <p>Kondisi underweight menunjukkan bahwa tubuh kekurangan energi dan zat gizi yang dibutuhkan untuk pertumbuhan, fungsi organ, dan imunitas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Penyebab Section -->
+        <section id="penyebab" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">02</span>
+                    <h2 class="section-title">Faktor Penyebab Underweight</h2>
+                </div>
+                <div class="causes-grid">
+                    <div class="cause-card" data-category="nutrition">
+                        <div class="cause-icon">🥗</div>
+                        <h3>Asupan Makanan Tidak Adekuat</h3>
+                        <ul>
+                            <li>Pola makan tidak seimbang atau terlalu sedikit</li>
+                            <li>Diet ketat tanpa pengawasan gizi</li>
+                            <li>Picky eater (pemilih makanan) terutama pada anak-anak</li>
+                            <li>Keterbatasan akses terhadap makanan bergizi</li>
+                        </ul>
+                    </div>
+                    <div class="cause-card" data-category="medical">
+                        <div class="cause-icon">⚕️</div>
+                        <h3>Kondisi Medis</h3>
+                        <ul>
+                            <li>Gangguan penyerapan nutrisi (malabsorpsi)</li>
+                            <li>Gangguan hormonal seperti hipertiroidisme</li>
+                            <li>Penyakit kronis (kanker, TB, HIV/AIDS)</li>
+                            <li>Infeksi berulang yang meningkatkan kebutuhan energi</li>
+                        </ul>
+                    </div>
+                    <div class="cause-card" data-category="psychological">
+                        <div class="cause-icon">🧠</div>
+                        <h3>Faktor Psikologis</h3>
+                        <ul>
+                            <li>Stres berat, kecemasan, atau depresi</li>
+                            <li>Gangguan makan seperti anoreksia nervosa</li>
+                            <li>Bulimia nervosa</li>
+                        </ul>
+                    </div>
+                    <div class="cause-card" data-category="social">
+                        <div class="cause-icon">👨‍👩‍👧</div>
+                        <h3>Faktor Sosial-Ekonomi</h3>
+                        <ul>
+                            <li>Kemiskinan dan keterbatasan bahan pangan bergizi</li>
+                            <li>Kurangnya edukasi tentang gizi seimbang</li>
+                            <li>Lingkungan yang tidak mendukung gaya hidup sehat</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dampak Section -->
+        <section id="dampak" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">03</span>
+                    <h2 class="section-title">Dampak Underweight Terhadap Kesehatan</h2>
+                </div>
+                <div class="impact-tabs">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-tab="children">👶 Anak & Balita</button>
+                        <button class="tab-btn" data-tab="adults">🧍‍♀️ Remaja & Dewasa</button>
+                        <button class="tab-btn" data-tab="elderly">👵 Lansia</button>
+                    </div>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="children">
+                            <div class="impact-list">
+                                <div class="impact-item">
+                                    <span class="impact-icon">📏</span>
+                                    <span>Gangguan pertumbuhan (stunting dan wasting)</span>
+                                </div>
+                                <div class="impact-item">
+                                    <span class="impact-icon">🧠</span>
+                                    <span>Penurunan kecerdasan dan konsentrasi</span>
+                                </div>
+                                <div class="impact-item">
+                                    <span class="impact-icon">🛡️</span>
+                                    <span>Sistem imun lemah, mudah terserang infeksi</span>
+                                </div>
+                                <div class="impact-item">
+                                    <span class="impact-icon">🏃</span>
+                                    <span>Perkembangan motorik dan kognitif terhambat</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="adults">
+                            <div class="impact-list">
+                                <div class="impact-item">
+                                    <span class="impact-icon">😴</span>
+                                    <span>Kelelahan kronis dan daya tahan tubuh menurun</span>
+                                </div>
+                                <div class="impact-item">
+                                    <span class="impact-icon">🩸</span>
+                                    <span>Gangguan menstruasi pada wanita (amenore)</span>
+                                </div>
+                                <div class="impact-item">
+                                    <span class="impact-icon">💪</span>
+                                    <span>Penurunan massa otot dan kekuatan fisik</span>
+                                </div>
+                                <div class="impact-item">
+                                    <span class="impact-icon">🦴</span>
+                                    <span>Risiko osteoporosis dan anemia meningkat</span>
+                                </div>
+                                <div class="impact-item">
+                                    <span class="impact-icon">🩹</span>
+                                    <span>Luka sulit sembuh karena rendahnya cadangan protein</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="elderly">
+                            <div class="impact-list">
+                                <div class="impact-item">
+                                    <span class="impact-icon">🤕</span>
+                                    <span>Risiko jatuh dan patah tulang meningkat</span>
+                                </div>
+                                <div class="impact-item">
+                                    <span class="impact-icon">🫀</span>
+                                    <span>Penurunan fungsi organ</span>
+                                </div>
+                                <div class="impact-item">
+                                    <span class="impact-icon">⏳</span>
+                                    <span>Proses penyembuhan penyakit melambat</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Penilaian Section -->
+        <section id="penilaian" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">04</span>
+                    <h2 class="section-title">Cara Menilai Underweight</h2>
+                </div>
+                <div class="assessment-grid">
+                    <div class="assessment-card">
+                        <h3>📏 Untuk Dewasa (BMI)</h3>
+                        <div class="formula">
+                            <div class="formula-text">BMI = Berat (kg) / (Tinggi (m))²</div>
+                        </div>
+                        <div class="bmi-scale">
+                            <div class="bmi-item underweight">< 18.5 → Underweight</div>
+                            <div class="bmi-item normal">18.5–24.9 → Normal</div>
+                            <div class="bmi-item overweight">25–29.9 → Overweight</div>
+                            <div class="bmi-item obese">≥30 → Obesitas</div>
+                        </div>
+                    </div>
+                    <div class="assessment-card">
+                        <h3>👶 Untuk Anak/Balita (Z-score)</h3>
+                        <div class="formula">
+                            <div class="formula-text">Gunakan grafik pertumbuhan WHO</div>
+                        </div>
+                        <div class="zscore-scale">
+                            <div class="zscore-item severe">Z < -3 SD = Gizi buruk</div>
+                            <div class="zscore-item moderate">-3 ≤ Z < -2 = Gizi kurang</div>
+                            <div class="zscore-item good">-2 ≤ Z ≤ +1 = Gizi baik</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- BMI Calculator -->
+                <div class="calculator-section">
+                    <h3>🧮 Kalkulator BMI</h3>
+                    <div class="calculator">
+                        <div class="input-group">
+                            <label for="weight">Berat Badan (kg):</label>
+                            <input type="number" id="weight" placeholder="Masukkan berat badan">
+                        </div>
+                        <div class="input-group">
+                            <label for="height">Tinggi Badan (cm):</label>
+                            <input type="number" id="height" placeholder="Masukkan tinggi badan">
+                        </div>
+                        <button class="calc-btn" onclick="calculateBMI()">Hitung BMI</button>
+                        <div class="result" id="bmi-result"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strategi Section -->
+        <section id="strategi" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">05</span>
+                    <h2 class="section-title">Strategi Mengatasi Underweight Secara Sehat</h2>
+                </div>
+                <div class="strategy-accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span class="accordion-icon">🍚</span>
+                            <h3>Tingkatkan Asupan Energi Secara Bertahap</h3>
+                            <span class="accordion-toggle">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Tambahkan 300–500 kkal di atas kebutuhan harian. Fokus pada makanan padat kalori yang tetap bergizi:</p>
+                            <ul>
+                                <li>Nasi, kentang, roti gandum, oatmeal</li>
+                                <li>Daging ayam, ikan, telur, tahu, tempe</li>
+                                <li>Alpukat, kacang-kacangan, biji-bijian, minyak sehat</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span class="accordion-icon">🥩</span>
+                            <h3>Cukupi Protein</h3>
+                            <span class="accordion-toggle">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Protein berperan penting dalam membangun otot dan memperbaiki jaringan tubuh.</p>
+                            <p><strong>Rekomendasi:</strong> 1,2–1,8 g protein/kg berat badan/hari.</p>
+                            <p><strong>Contoh sumber protein:</strong> ikan, telur, susu, tempe, tahu, daging tanpa lemak.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span class="accordion-icon">🧈</span>
+                            <h3>Tambahkan Lemak Sehat</h3>
+                            <span class="accordion-toggle">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Gunakan minyak zaitun, santan, margarin, atau keju untuk meningkatkan kalori tanpa memperbesar porsi berlebihan.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span class="accordion-icon">🥦</span>
+                            <h3>Cukupi Mikronutrien</h3>
+                            <span class="accordion-toggle">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Zat besi, zinc, vitamin A, C, dan D penting untuk metabolisme, imunitas, dan pertumbuhan.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span class="accordion-icon">🏋️</span>
+                            <h3>Aktivitas Fisik Teratur</h3>
+                            <span class="accordion-toggle">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Latihan kekuatan (strength training) merangsang peningkatan massa otot dan nafsu makan.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span class="accordion-icon">🩺</span>
+                            <h3>Evaluasi Kondisi Medis</h3>
+                            <span class="accordion-toggle">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Jika sulit menambah berat badan meski asupan cukup, konsultasikan ke dokter untuk memeriksa gangguan pencernaan, tiroid, atau masalah psikologis.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pencegahan Section -->
+        <section id="pencegahan" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">06</span>
+                    <h2 class="section-title">Pencegahan Underweight</h2>
+                </div>
+                <div class="prevention-grid">
+                    <div class="prevention-card">
+                        <div class="prevention-icon">📚</div>
+                        <h3>Edukasi Gizi</h3>
+                        <p>Edukasi gizi sejak dini untuk memahami pentingnya nutrisi seimbang</p>
+                    </div>
+                    <div class="prevention-card">
+                        <div class="prevention-icon">📊</div>
+                        <h3>Pemantauan Berkala</h3>
+                        <p>Pemantauan berat dan tinggi badan secara berkala untuk deteksi dini</p>
+                    </div>
+                    <div class="prevention-card">
+                        <div class="prevention-icon">🥗</div>
+                        <h3>Makanan Bergizi</h3>
+                        <p>Konsumsi makanan beragam dan bergizi seimbang setiap hari</p>
+                    </div>
+                    <div class="prevention-card">
+                        <div class="prevention-icon">💊</div>
+                        <h3>Penanganan Penyakit</h3>
+                        <p>Penanganan penyakit penyerta seperti cacingan dan infeksi</p>
+                    </div>
+                    <div class="prevention-card">
+                        <div class="prevention-icon">👨‍👩‍👧‍👦</div>
+                        <h3>Dukungan Keluarga</h3>
+                        <p>Lingkungan keluarga yang mendukung kebiasaan makan sehat</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mental Health Section -->
+        <section class="content-section mental-health">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">07</span>
+                    <h2 class="section-title">Underweight dan Kesehatan Mental</h2>
+                </div>
+                <div class="mental-health-content">
+                    <div class="mental-health-text">
+                        <p>Banyak orang dengan underweight mengalami <em>citra tubuh negatif (body image issues)</em>, terutama remaja. Pendekatan harus menyeluruh — tidak hanya menambah berat badan, tapi juga:</p>
+                        <div class="mental-health-points">
+                            <div class="point">
+                                <span class="point-icon">💪</span>
+                                <span>Menguatkan kepercayaan diri</span>
+                            </div>
+                            <div class="point">
+                                <span class="point-icon">🍽️</span>
+                                <span>Menghilangkan rasa takut terhadap makanan</span>
+                            </div>
+                            <div class="point">
+                                <span class="point-icon">❤️</span>
+                                <span>Membangun hubungan positif dengan tubuh sendiri</span>
+                            </div>
+                        </div>
+                        <p class="support-text">Dukungan psikolog dan keluarga sangat membantu dalam proses pemulihan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Consultation Section -->
+        <section class="content-section consultation">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">08</span>
+                    <h2 class="section-title">Konsultasi dengan Tenaga Kesehatan</h2>
+                </div>
+                <div class="consultation-grid">
+                    <div class="consultation-card">
+                        <div class="consultation-icon">👩‍⚕️</div>
+                        <h3>Ahli Gizi Klinik</h3>
+                        <p>Untuk perencanaan diet pribadi yang sesuai dengan kondisi dan kebutuhan individual</p>
+                    </div>
+                    <div class="consultation-card">
+                        <div class="consultation-icon">👨‍⚕️</div>
+                        <h3>Dokter Spesialis</h3>
+                        <p>Bila dicurigai gangguan medis yang menyebabkan underweight</p>
+                    </div>
+                    <div class="consultation-card">
+                        <div class="consultation-icon">🧠</div>
+                        <h3>Psikolog Klinis</h3>
+                        <p>Jika ada gangguan makan atau stres berat yang mempengaruhi pola makan</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion Section -->
+        <section class="content-section conclusion">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">09</span>
+                    <h2 class="section-title">Kesimpulan</h2>
+                </div>
+                <div class="conclusion-content">
+                    <div class="conclusion-text">
+                        <p>Underweight bukan sekadar masalah estetika, tetapi juga kesehatan. Dengan pola makan bergizi, aktivitas fisik teratur, serta dukungan psikologis dan medis, berat badan dapat kembali ke kisaran ideal dengan cara <strong>sehat, aman, dan berkelanjutan.</strong></p>
+                    </div>
+                    <div class="conclusion-cta">
+                        <button class="cta-button secondary" onclick="scrollToSection('home')">
+                            Kembali ke Atas
+                            <span class="cta-arrow">↑</span>
                         </button>
                     </div>
                 </div>
             </div>
-            <div class="active-filters"></div>
-        </div>
-    </nav>
-
-        <div id="product-list"></div>
-        <div class="recipes-grid" id="recipesGrid">
-        </div>
+        </section>
     </main>
 
-    <!-- Recipe Modal -->
-    <div id="recipeModal" class="modal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <div id="modalContent"></div>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-icon">🩺</span>
+                    <span class="logo-text">Underweight Guide</span>
+                </div>
+                <p class="footer-text">Panduan lengkap berbasis medis untuk mengatasi underweight secara sehat dan berkelanjutan.</p>
+                <div class="footer-disclaimer">
+                    <p><strong>Disclaimer:</strong> Informasi ini bersifat edukatif dan tidak menggantikan konsultasi medis profesional.</p>
+                </div>
+            </div>
         </div>
-    </div>
-    <script src="js/product.js"></script>
-</body>
+    </footer>
 
+    <script src="script.js"></script>
+</body>
 </html>
